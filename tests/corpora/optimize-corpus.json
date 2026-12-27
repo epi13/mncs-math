@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "optimize-exact",
  "cases": [
   {
@@ -144,7 +144,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "ternary-shifted",
@@ -288,7 +289,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "argmin-basic",
@@ -384,7 +386,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "argmax-basic",
@@ -480,7 +483,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "argmin-tie-first",
@@ -576,7 +580,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "argmax-tie-first",
@@ -672,7 +677,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "argmin-neg",
@@ -768,7 +774,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

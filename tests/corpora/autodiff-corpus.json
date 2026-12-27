@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "autodiff-dual",
  "cases": [
   {
@@ -84,7 +84,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "z-sub",
@@ -168,7 +169,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "z-mul",
@@ -252,7 +254,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "z-neg",
@@ -318,7 +321,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "z-mul-overflow",
@@ -390,7 +394,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "z-neg-min",
@@ -444,7 +449,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "z-poly3",
@@ -537,7 +543,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "z-poly3-ident",
@@ -630,7 +637,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-mul",
@@ -774,7 +782,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-div",
@@ -918,7 +927,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-div-zero",
@@ -1026,7 +1036,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-div-const",
@@ -1170,7 +1181,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-poly3",
@@ -1296,7 +1308,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-obs-xn",
@@ -1392,7 +1405,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-obs-xd",
@@ -1488,7 +1502,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-obs-yn",
@@ -1584,7 +1599,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-obs-yd",
@@ -1680,7 +1696,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-obs-code",
@@ -1776,7 +1793,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "q-obs-code-ovf",
@@ -1872,7 +1890,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "halley-2",
@@ -1962,7 +1981,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "halley-3",
@@ -2052,7 +2072,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "halley-neg1",
@@ -2142,7 +2163,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "halley-5/2",
@@ -2232,7 +2254,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "halley-zero-den",
@@ -2286,7 +2309,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "halley-overflow",
@@ -2340,7 +2364,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "d2-2",
@@ -2406,7 +2431,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "d2-half",
@@ -2472,7 +2498,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "d2-neg3/2",
@@ -2538,7 +2565,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "d2-zero-den",
@@ -2592,7 +2620,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

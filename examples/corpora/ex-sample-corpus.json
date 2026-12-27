@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "ex-sample",
  "cases": [
   {
@@ -57,7 +57,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mean-var-invariant",
@@ -138,7 +139,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "argmin-pins-stream",
@@ -171,7 +173,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

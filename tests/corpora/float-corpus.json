@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "float-binary64",
  "cases": [
   {
@@ -39,7 +39,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "add-cancel",
@@ -78,7 +79,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sub",
@@ -117,7 +119,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul",
@@ -156,7 +159,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div",
@@ -195,7 +199,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-recur",
@@ -234,7 +239,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "neg",
@@ -265,7 +271,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "neg-zero",
@@ -296,7 +303,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "neg-negzero",
@@ -327,7 +335,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "lt-true",
@@ -363,7 +372,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "lt-false",
@@ -399,7 +409,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "ge-true",
@@ -435,7 +446,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "ge-false",
@@ -471,7 +483,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "eq-negzero",
@@ -507,7 +520,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "i2f-exact",
@@ -539,7 +553,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "i2f-neg",
@@ -571,7 +586,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "i2f-round",
@@ -603,7 +619,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "f2i-trunc",
@@ -635,7 +652,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "f2i-neg-trunc",
@@ -667,7 +685,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "dot2",
@@ -722,7 +741,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "dot3",
@@ -793,7 +813,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "dot4-generic",
@@ -880,7 +901,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "horner",
@@ -943,7 +965,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "newton-step",
@@ -974,7 +997,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sin-0.0",
@@ -1005,7 +1029,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "cos-0.0",
@@ -1036,7 +1061,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pythag-0.0",
@@ -1067,7 +1093,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sin-0.5",
@@ -1098,7 +1125,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "cos-0.5",
@@ -1129,7 +1157,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pythag-0.5",
@@ -1160,7 +1189,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sin-1.0",
@@ -1191,7 +1221,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "cos-1.0",
@@ -1222,7 +1253,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pythag-1.0",
@@ -1253,7 +1285,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sin--1.0",
@@ -1284,7 +1317,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "cos--1.0",
@@ -1315,7 +1349,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pythag--1.0",
@@ -1346,7 +1381,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sin-3.0",
@@ -1377,7 +1413,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "cos-3.0",
@@ -1408,7 +1445,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pythag-3.0",
@@ -1439,7 +1477,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum-gap",
@@ -1461,7 +1500,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-left",
@@ -1532,7 +1572,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-right",
@@ -1603,7 +1644,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-pair",
@@ -1674,7 +1716,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-evenodd",
@@ -1745,7 +1788,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-loop",
@@ -1816,7 +1860,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-ctl-left",
@@ -1887,7 +1932,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-ctl-right",
@@ -1958,7 +2004,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-ctl-pair",
@@ -2029,7 +2076,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-ctl-evenodd",
@@ -2100,7 +2148,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum6-ctl-loop",
@@ -2171,7 +2220,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

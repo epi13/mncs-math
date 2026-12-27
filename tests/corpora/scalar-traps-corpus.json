@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "scalar-exact-kernels-traps",
  "cases": [
   {
@@ -31,7 +31,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   },
   {
    "id": "trap-div-min-by-neg-one",
@@ -62,7 +63,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   },
   {
    "id": "trap-add-overflow",
@@ -93,7 +95,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   }
  ]
 }

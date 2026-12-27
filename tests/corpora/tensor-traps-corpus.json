@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "tensor-traps",
  "cases": [
   {
@@ -67,7 +67,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   },
   {
    "id": "unravel-zero-dim-rank2",
@@ -134,7 +135,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   }
  ]
 }

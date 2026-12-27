@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "ntt-shapes",
  "cases": [
   {
@@ -165,7 +165,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "intt8-back",
@@ -330,7 +331,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "intt8-ntt8-id",
@@ -495,7 +497,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "ntt16",
@@ -804,7 +807,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "conv4",
@@ -969,7 +973,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "conv8-ntt",
@@ -1134,7 +1139,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

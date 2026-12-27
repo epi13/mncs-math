@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "poly-exact",
  "cases": [
   {
@@ -69,7 +69,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "peval5",
@@ -156,7 +157,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "peval-wrap",
@@ -225,7 +227,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "padd3",
@@ -327,7 +330,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pdegree-full",
@@ -387,7 +391,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pdegree-gap",
@@ -447,7 +452,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pdegree-zero",
@@ -507,7 +513,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pderiv3",
@@ -591,7 +598,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pderiv4",
@@ -693,7 +701,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pmul22",
@@ -813,7 +822,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pmul33",
@@ -969,7 +979,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "psynth3",
@@ -1062,7 +1073,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "psynth3r",
@@ -1131,7 +1143,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "psynth3r-is-peval",
@@ -1200,7 +1213,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "qeval2",
@@ -1320,7 +1334,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

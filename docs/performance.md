@@ -1,6 +1,6 @@
 # Performance and determinism findings
 
-Step counts are collected by `scripts/bench.sh` (per-case interpreter
+Step counts are collected by `mncs experiment run` (per-case interpreter
 steps on both backends; steps are a deterministic cost model, not wall
 time). Totals below are whole-corpus sums on research bytecode;
 per-case maxima name the heaviest case.

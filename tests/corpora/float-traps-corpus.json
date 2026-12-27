@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "float-traps",
  "cases": [
   {
@@ -21,7 +21,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   },
   {
    "id": "trap-overflow",
@@ -33,7 +34,8 @@
     },
     "arguments": [],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   },
   {
    "id": "trap-f2i-huge",
@@ -45,7 +47,8 @@
     },
     "arguments": [],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   }
  ]
 }

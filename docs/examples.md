@@ -2,9 +2,8 @@
 
 `examples/` contains end-to-end programs that compose modules in ways
 the per-module corpora do not. Each has a frozen corpus under
-`examples/corpora/` and runs via `scripts/examples.sh` on both
-backends. Regenerate corpora with `python3 tools/gen_examples.py`
-(values are cross-checked at generation; see the script).
+`examples/corpora/` with five backend commands in `.mncs/project.json`.
+The independent example derivations live in the Math reference study.
 
 ## ex_solve — solve with a machine-checked residual
 

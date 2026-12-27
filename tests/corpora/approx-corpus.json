@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "approx-tolerances",
  "cases": [
   {
@@ -44,7 +44,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-close",
@@ -88,7 +89,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-far",
@@ -132,7 +134,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-neg-tol",
@@ -176,7 +179,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-negzero",
@@ -220,7 +224,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "rel-close",
@@ -264,7 +269,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "rel-far",
@@ -308,7 +314,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "rel-zero",
@@ -352,7 +359,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "rel-neg-tol",
@@ -396,7 +404,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "eq-abs-wins",
@@ -448,7 +457,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "eq-rel-wins",
@@ -500,7 +510,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "eq-false",
@@ -552,7 +563,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "max-abs-basic",
@@ -591,7 +603,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "max-abs-negzero",
@@ -630,7 +643,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

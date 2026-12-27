@@ -17,15 +17,12 @@ work around it silently and do not patch the toolchain.
 
 ```text
 src/math/        MNCS sources, one module per file: mncs.math.<name>.v1
-tests/corpora/   frozen execution corpora (*.json, schema 0.1)
-tests/tables/    oracle tables consumed by tools/mkcorpus.py (dev-time only)
+tests/corpora/   frozen execution corpora (*.json, schema 0.2)
 examples/        runnable MNCS programs + their corpora
-benchmarks/      representative kernels + corpora + BENCHMARKS.md baselines
 docs/            architecture, semantics, determinism, pressure, roadmap
 rfcs/            long-term architectural decisions (0001-0007)
 repro/           minimal language-pressure reproducers, one dir per P-ID
-scripts/         conformance.sh, check.sh, freeze.sh (bash + mncs-cli only)
-tools/           fixture generators (Python stdlib only, never numpy)
+.mncs/           native verification commands and project metadata
 ```
 
 ## Toolchain
@@ -34,11 +31,11 @@ The MNCS toolchain lives outside this repo. Point at it explicitly:
 
 ```bash
 export MNCS_LANG=/home/epi13/Documents/Projects/mncs-language
-export MNCS_BIN=$MNCS_LANG/target/debug/mncs   # cargo build -p mncs-cli
-export MNCS_LIBRARY_PATH="$PWD/src:$MNCS_LANG/library"
+export MNCS_BIN=$MNCS_LANG/target/release/mncs
+export MNCS_LIBRARY_PATH="$PWD/src:../mncs-stdlib/library"
 ```
 
-Build once with `cargo build -p mncs-cli` inside `mncs-language`
+Build once with `cargo build --release -p mncs-cli` inside `mncs-language`
 (read-only use; never commit there). If `mncs` is already on PATH, prefer
 that binary and record its version in any evidence you keep.
 
@@ -64,12 +61,11 @@ that binary and record its version in any evidence you keep.
 - Committed tests are frozen JSON corpora under `tests/corpora/` plus the
   `src/math/*.mncs` files they target. They must be self-contained: no
   Python/numpy at test time.
-- `tools/mkcorpus.py` regenerates corpora from `tests/tables/`; expected
-  values must be independently computed (hand-derived or Python-oracle
-  cross-checked), never copied from tool output without verification.
-- Fast check: `scripts/check.sh <module>` (study + bytecode + wasm).
-- Full gate: `scripts/conformance.sh` (all modules x five backends,
-  examples, benchmark smoke). Green means every case `returned` with
+- Derive expectations independently. The reference tables and oracles
+  live in mncs-reference-studies under experimental/native-oracles/mncs-math.
+- Start with source-study and a bytecode experiment for the affected module.
+  The full gate in `.mncs/project.json` covers source studies, property suites,
+  all five backends, examples and traps. Check that each value returned with
   `expectation_met == true`, every trap case `runtime_failure`, overall
   `PASS` or `UNKNOWN` (UNKNOWN = unresolved obligations, normal).
 - Corpus case budgets: `step_budget >= 4096` for loop kernels.
@@ -87,7 +83,7 @@ that binary and record its version in any evidence you keep.
 ## What "done" means for a module
 
 Implemented in `.mncs`, corpus frozen with exact/edge/property cases,
-`conformance.sh` green on all five backends (or a pressure entry explains
+the manifest experiments matching expectations on all five backends (or a pressure entry explains
 the gap with a reproducer), documented in `docs/` + status table in
 `README.md`, RFC coverage where architectural.
 

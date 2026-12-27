@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "error-taxonomy",
  "cases": [
   {
@@ -45,7 +45,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "err-carries-reason",
@@ -90,7 +91,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "reason-of-ok-is-zero",
@@ -123,7 +125,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "reason-of-err-passes-through",
@@ -156,7 +159,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "value-or-ok",
@@ -198,7 +202,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "value-or-err-falls-back",
@@ -240,7 +245,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "is-ok-true",
@@ -269,7 +275,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "is-ok-false",
@@ -298,7 +305,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

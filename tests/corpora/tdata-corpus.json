@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "tdata-kernels",
  "cases": [
   {
@@ -309,7 +309,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "transpose4-involution",
@@ -618,7 +619,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "contract232",
@@ -783,7 +785,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bmm2",
@@ -1020,7 +1023,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "reduce0-2x3",
@@ -1122,7 +1126,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bcast-add4",
@@ -1224,7 +1229,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "conv-valid83-edge",
@@ -1398,7 +1404,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "conv-valid83-smooth",
@@ -1572,7 +1579,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gather-window",
@@ -1719,7 +1727,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gather-tail",
@@ -1866,7 +1875,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gather-even",
@@ -2013,7 +2023,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gather-odd",
@@ -2160,7 +2171,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

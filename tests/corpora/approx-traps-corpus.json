@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "approx-traps",
  "cases": [
   {
@@ -37,7 +37,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   },
   {
    "id": "rel-nan-input",
@@ -74,7 +75,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   },
   {
    "id": "eq-overflow-diff",
@@ -119,7 +121,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   }
  ]
 }

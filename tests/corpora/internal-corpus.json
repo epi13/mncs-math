@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "internal-step-tables",
  "cases": [
   {
@@ -23,7 +23,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "steps64-len",
@@ -46,7 +47,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "steps64-last",
@@ -69,7 +71,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

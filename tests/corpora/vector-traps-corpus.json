@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "vector-traps",
  "cases": [
   {
@@ -12,7 +12,8 @@
     },
     "arguments": [],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   },
   {
    "id": "trap-normalize-zero-norm",
@@ -52,7 +53,8 @@
      }
     ],
     "step_budget": 4096
-   }
+   },
+   "expected_status": "runtime_failure"
   }
  ]
 }

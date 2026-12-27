@@ -159,8 +159,8 @@ Each has a `repro/` directory with frozen per-backend expectations.
   expectations plus the two repro-isolated `min-mod-neg1` /
   `mul-mod-degenerate` failures). A triage that keys on the exit
   code reports RUNNER_ERROR and hides the 61 green cases;
-  `scripts/conformance.sh` now triages whenever stdout parses and
-  reserves RUNNER_ERROR for unparsable output. The exit-code
+  the historical conformance runner triaged whenever stdout parses and
+  reserved RUNNER_ERROR for unparsable output. The exit-code
   contract itself belongs to the harness run, not this repo.
 
 ## Compiler diagnostics hit (with reproducers)
@@ -296,7 +296,7 @@ then every negative constant argument pays the wrapping idiom.
 Division-heavy kernels dominate step usage: 4x4 Cramer solves peak
 at ~32k steps per case (against ~2M budgets), bisection/ternary
 heavier per case (up to ~260k), Bareiss determinants far below.
-`scripts/bench.sh` collects per-case steps on both backends;
+`mncs experiment run` reports per-case steps on both backends;
 `docs/performance.md` tabulates them. Portable WASM runs roughly
 10x the steps of research bytecode on identical corpora (different
 cost model, same results).

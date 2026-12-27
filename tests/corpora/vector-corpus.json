@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "vector-generic-kernels",
  "cases": [
   {
@@ -102,7 +102,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "dot-basic",
@@ -180,7 +181,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "dot-checked-ok",
@@ -270,7 +272,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "dot-checked-overflow",
@@ -360,7 +363,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "dot-overflows-true",
@@ -434,7 +438,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "dot-overflows-false",
@@ -508,7 +513,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "norm2-basic",
@@ -568,7 +574,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "dist2-345",
@@ -628,7 +635,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "scale-basic",
@@ -712,7 +720,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "axpy-basic",
@@ -796,7 +805,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "cross-unit",
@@ -898,7 +908,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "cross-general",
@@ -1000,7 +1011,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "cross-ok-true",
@@ -1074,7 +1086,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "cross-ok-overflow",
@@ -1148,7 +1161,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "perp-basic",
@@ -1205,7 +1219,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum-ok",
@@ -1277,7 +1292,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sum-overflow",
@@ -1349,7 +1365,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "min-basic",
@@ -1400,7 +1417,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "max-basic",
@@ -1451,7 +1469,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "norm-milli-345",
@@ -1514,7 +1533,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "normalize-ok-true",
@@ -1561,7 +1581,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "normalize-ok-zero",
@@ -1608,7 +1629,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "normalize-div-unit",
@@ -1674,7 +1696,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "proj-scale-basic",
@@ -1746,7 +1769,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "proj-scale-zero",
@@ -1818,7 +1842,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

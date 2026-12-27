@@ -2,7 +2,7 @@
   "schema_version": "mncs.project-intent/1",
   "purpose": "Machine-native scientific mathematics for MNCS in MNCS Language: exact tiers, concrete-shape linear algebra, tensors, intervals, autodiff, numerical methods, optimization, statistics, reproducible randomness, and binary64 floats -- every expectation oracle-derived and frozen into corpora.",
   "entry": [
-    "bash scripts/conformance.sh --out target/conformance"
+    "env MNCS_LIBRARY_PATH=src:../mncs-stdlib/library ../mncs-language/target/release/mncs experiment run src/math/scalar.mncs --backend mncs-research-bytecode --corpus tests/corpora/scalar-corpus.json --output-dir target/conformance/scalar/mncs-research-bytecode"
   ],
   "milestones": [
     {

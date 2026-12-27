@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "interval-exact",
  "cases": [
   {
@@ -38,7 +38,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "ok-point",
@@ -76,7 +77,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "ok-empty",
@@ -114,7 +116,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "width-basic",
@@ -168,7 +171,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "width-overflow",
@@ -222,7 +226,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "width-min",
@@ -276,7 +281,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "contains-in",
@@ -323,7 +329,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "contains-edge",
@@ -370,7 +377,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "contains-out",
@@ -417,7 +425,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "neg-basic",
@@ -483,7 +492,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "neg-cross",
@@ -549,7 +559,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "neg-min-lo",
@@ -603,7 +614,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "neg-min-hi",
@@ -657,7 +669,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "add-basic",
@@ -741,7 +754,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "add-neg",
@@ -825,7 +839,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "add-overflow",
@@ -897,7 +912,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sub-basic",
@@ -981,7 +997,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sub-overflow",
@@ -1053,7 +1070,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-pos",
@@ -1137,7 +1155,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-cross",
@@ -1221,7 +1240,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-neg-neg",
@@ -1305,7 +1325,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-zero",
@@ -1389,7 +1410,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-overflow",
@@ -1461,7 +1483,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-min-times-neg1",
@@ -1533,7 +1556,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-pos",
@@ -1617,7 +1641,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-exact",
@@ -1701,7 +1726,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-neg-divisor",
@@ -1785,7 +1811,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-zero-point",
@@ -1857,7 +1884,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-zero-straddle",
@@ -1929,7 +1957,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-min-by-neg1",
@@ -2001,7 +2030,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "intersect-overlap",
@@ -2076,7 +2106,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "disjoint-false",
@@ -2132,7 +2163,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "disjoint-true",
@@ -2188,7 +2220,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "hull-basic",
@@ -2263,7 +2296,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "hull-disjoint",
@@ -2338,7 +2372,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "scalar-exact-kernels",
  "cases": [
   {
@@ -38,7 +38,8 @@
       "value": true
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "add-ok-max-plus-one",
@@ -76,7 +77,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "add-ok-min-minus-one",
@@ -114,7 +116,8 @@
       "value": false
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "add-basic",
@@ -168,7 +171,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "add-overflow",
@@ -222,7 +226,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "add-min-underflow",
@@ -276,7 +281,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sub-basic",
@@ -330,7 +336,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sub-min-underflow",
@@ -384,7 +391,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "sub-zero-minus-min",
@@ -438,7 +446,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-basic",
@@ -492,7 +501,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-max-square-fits",
@@ -546,7 +556,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-square-overflows",
@@ -600,7 +611,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-min-times-neg-one",
@@ -654,7 +666,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-min-times-zero",
@@ -708,7 +721,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-neg-neg",
@@ -762,7 +776,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-basic",
@@ -816,7 +831,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-truncates-toward-zero",
@@ -870,7 +886,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-by-zero",
@@ -924,7 +941,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-min-by-neg-one",
@@ -978,7 +996,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mod-dividend-sign",
@@ -1032,7 +1051,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mod-positive-dividend-neg-divisor",
@@ -1086,7 +1106,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mod-min-by-neg-one-is-zero",
@@ -1140,7 +1161,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mod-by-zero",
@@ -1194,7 +1216,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-sat-neg",
@@ -1227,7 +1250,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-sat-min-clamps",
@@ -1260,7 +1284,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-checked-neg",
@@ -1305,7 +1330,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-checked-min-overflows",
@@ -1350,7 +1376,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-diff-extremes",
@@ -1392,7 +1419,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-diff-equal",
@@ -1434,7 +1462,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gcd-basic",
@@ -1476,7 +1505,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gcd-zero-zero",
@@ -1518,7 +1548,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gcd-zero-n",
@@ -1560,7 +1591,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gcd-negative",
@@ -1602,7 +1634,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gcd-min-magnitude",
@@ -1644,7 +1677,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "gcd-fibonacci-stress",
@@ -1686,7 +1720,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "lcm-basic",
@@ -1740,7 +1775,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "lcm-zero",
@@ -1794,7 +1830,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "lcm-overflow",
@@ -1848,7 +1885,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pow-basic",
@@ -1902,7 +1940,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pow-2-62",
@@ -1956,7 +1995,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pow-2-63-overflows",
@@ -2010,7 +2050,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pow-one-huge-exp",
@@ -2064,7 +2105,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pow-zero-exp",
@@ -2118,7 +2160,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pow-wrap-2-63",
@@ -2160,7 +2203,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-mod-degenerate",
@@ -2211,7 +2255,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mul-mod-prime",
@@ -2262,7 +2307,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pow-mod-basic",
@@ -2313,7 +2359,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pow-mod-zero-exp",
@@ -2364,7 +2411,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "pow-mod-one",
@@ -2415,7 +2463,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "isqrt-basic",
@@ -2460,7 +2509,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "isqrt-max",
@@ -2505,7 +2555,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "isqrt-negative-domain",
@@ -2550,7 +2601,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "isqrt-u64-max",
@@ -2583,7 +2635,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "factorial-20",
@@ -2628,7 +2681,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "factorial-21-overflows",
@@ -2673,7 +2727,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "factorial-zero",
@@ -2718,7 +2773,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "binom-basic",
@@ -2772,7 +2828,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "binom-60-30",
@@ -2826,7 +2883,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "binom-past-i64",
@@ -2880,7 +2938,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "binom-k-gt-n",
@@ -2934,7 +2993,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "clamp-high",
@@ -2985,7 +3045,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "binom-67-33-overflows",
@@ -3039,7 +3100,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "abs-diff-cross-sign",
@@ -3081,7 +3143,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

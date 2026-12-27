@@ -9,9 +9,8 @@ toolchain = "mncs-language (external, read-only)"
 
 [paths]
 sources = ["src/math"]
-tests = ["tests/corpora", "tests/tables", "tests/native"]
+tests = ["tests/corpora", "tests/native"]
 examples = ["examples"]
-benchmarks = ["benchmarks"]
 docs = ["docs"]
 rfcs = ["rfcs"]
 reproducers = ["repro"]

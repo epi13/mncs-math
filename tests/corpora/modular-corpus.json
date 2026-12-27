@@ -1,5 +1,5 @@
 {
- "schema_version": "0.1",
+ "schema_version": "0.2",
  "name": "modular-prime-field",
  "cases": [
   {
@@ -42,7 +42,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "inv-37-mod-101",
@@ -84,7 +85,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "inv-1-mod-13",
@@ -126,7 +128,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "inv-max-mod",
@@ -168,7 +171,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "div-6-by-3-mod-7",
@@ -219,7 +223,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mmat2mul",
@@ -357,7 +362,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mmat2mul-ident",
@@ -495,7 +501,8 @@
       ]
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mdet2",
@@ -564,7 +571,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "mpoly-eval3",
@@ -642,7 +650,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-0-0",
@@ -684,7 +693,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-0-9",
@@ -726,7 +736,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-12-0",
@@ -768,7 +779,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-12-18",
@@ -810,7 +822,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-100-75",
@@ -852,7 +865,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-1024-768",
@@ -894,7 +908,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-1099511627776-4294967304",
@@ -936,7 +951,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-999983-999979",
@@ -978,7 +994,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-4294967295-4294967291",
@@ -1020,7 +1037,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-9223372036854775808-9223372036854775808",
@@ -1062,7 +1080,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-18446744073709551615-18446744073709551614",
@@ -1104,7 +1123,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   },
   {
    "id": "bgcd-123456789-987654321",
@@ -1146,7 +1166,8 @@
       }
      }
     }
-   ]
+   ],
+   "expected_status": "returned"
   }
  ]
 }

@@ -9,7 +9,7 @@ Every `mncs-math` operation has a documented determinism contract:
 - **Bitwise identical across the five executable backends** for all exact
   integer/rational/fixed/bigint kernels. Verified by running identical
   frozen corpora through `mncs-research-bytecode`, `mncs-portable-wasm-mvp`,
-  `mncs-c11`, `mncs-llvm-ir`, `mncs-cranelift` in `scripts/conformance.sh`.
+  `mncs-c11`, `mncs-llvm-ir`, `mncs-cranelift` in `.mncs/project.json`.
 - **Reduction order is part of the contract**: left folds over index order
   (`iterate i over xs` from 0), pairwise where named `pairwise_*`, Kahan
   compensation where named `kahan_*`. A different order is a different
