@@ -1,0 +1,1565 @@
+#!/usr/bin/env -S mncs-gen10 run-launcher
+{
+  "schema_version": "mncs.launcher/1",
+  "descriptor": "../applications/launcher.json",
+  "step_budget": 2000000,
+  "inspect_arguments": 1,
+  "routes": {
+    "source-approx": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/approx.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-autodiff": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/autodiff.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-bigint": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/bigint.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-bigintx": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/bigintx.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-complex": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/complex.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-deterministic": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/deterministic.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-error": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/error.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-fixed": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/fixed.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-float": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/float.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-internal": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/internal.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-interval": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/interval.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-linalg": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/linalg.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-linalg5": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/linalg5.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-matrix": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/matrix.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-modular": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/modular.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-ntt": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/ntt.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-numerical": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/numerical.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-ode": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/ode.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-optimize": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/optimize.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-poly": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/poly.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-rational": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/rational.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-scalar": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/scalar.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-sparse": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/sparse.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-statistics": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/statistics.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-tdata": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/tdata.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-tensor": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/tensor.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "source-vector": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "source-study",
+        {
+          "relative": "../src/math/vector.mncs"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "float-properties": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "test",
+        {
+          "relative": "../tests/native/float_properties.mncs"
+        },
+        "--library",
+        {
+          "relative": "../src"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-test/native"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-stdlib/library"
+        }
+      ]
+    },
+    "scalar-properties": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "test",
+        {
+          "relative": "../tests/native/scalar_properties.mncs"
+        },
+        "--library",
+        {
+          "relative": "../src"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-test/native"
+        },
+        "--library",
+        {
+          "relative": "../../mncs-stdlib/library"
+        }
+      ]
+    },
+    "ex-sample": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../examples/ex_sample.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../examples/corpora/ex-sample-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "ex-solve": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../examples/ex_solve.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../examples/corpora/ex-solve-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "approx": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/approx.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/approx-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "approx-traps": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/approx.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/approx-traps-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "autodiff": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/autodiff.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/autodiff-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "bigint": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/bigint.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/bigint-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "bigintx": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/bigintx.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/bigintx-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "complex": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/complex.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/complex-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "deterministic": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/deterministic.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/deterministic-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "error": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/error.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/error-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "fixed": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/fixed.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/fixed-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "float": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/float.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/float-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "float-traps": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/float.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/float-traps-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "internal": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/internal.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/internal-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "interval": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/interval.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/interval-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "linalg": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/linalg.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/linalg-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "linalg5": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/linalg5.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/linalg5-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "matrix": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/matrix.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/matrix-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "modular": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/modular.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/modular-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "ntt": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/ntt.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/ntt-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "numerical": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/numerical.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/numerical-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "ode": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/ode.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/ode-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "optimize": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/optimize.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/optimize-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "poly": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/poly.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/poly-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "rational": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/rational.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/rational-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "scalar": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/scalar.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/scalar-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "scalar-traps": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/scalar.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/scalar-traps-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "sparse": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/sparse.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/sparse-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "statistics": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/statistics.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/statistics-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "tdata": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/tdata.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/tdata-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "tensor": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/tensor.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/tensor-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "tensor-traps": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/tensor.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/tensor-traps-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "vector": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/vector.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/vector-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    },
+    "vector-traps": {
+      "program": "@self",
+      "skip": 1,
+      "prefix": [
+        "experiment",
+        "run",
+        {
+          "relative": "../src/math/vector.mncs"
+        },
+        "--corpus",
+        {
+          "relative": "../tests/corpora/vector-traps-corpus.json"
+        }
+      ],
+      "prepend_paths": {
+        "MNCS_LIBRARY_PATH": [
+          {
+            "relative": "../src",
+            "override_env": "MNCS_MATH_SRC"
+          },
+          {
+            "relative": "../../mncs-stdlib/library",
+            "override_env": "MNCS_MATH_STDLIB"
+          }
+        ]
+      }
+    }
+  }
+}

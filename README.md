@@ -6,7 +6,7 @@
 Machine-native scientific mathematics for MNCS in MNCS Language: exact tiers, concrete-shape linear algebra, tensors, intervals, autodiff, numerical methods, optimization, statistics, reproducible randomness, and binary64 floats -- every expectation oracle-derived and frozen into corpora.
 
 ```bash
-env MNCS_LIBRARY_PATH=src:../mncs-stdlib/library ../mncs-language/target/release/mncs experiment run src/math/scalar.mncs --backend mncs-research-bytecode --corpus tests/corpora/scalar-corpus.json --output-dir target/conformance/scalar/mncs-research-bytecode
+bin/mncs-math scalar --backend mncs-research-bytecode --output-dir target/conformance/scalar/mncs-research-bytecode
 ```
 
 Declared capabilities (declarations do not establish execution health):
@@ -53,6 +53,8 @@ frozen into self-contained corpora.
   next language run).
 
 ## Verify
+
+With sibling `mncs-test` and `mncs-stdlib` checkouts, run `bin/mncs-math scalar-properties --format text` on Linux. On Windows use `mncs-gen10.exe run-launcher bin/mncs-math scalar-properties --format text` with drive-letter library resolution. CI pins the toolchain and both libraries.
 
 The project entry runs a scalar smoke check. The full command inventory in
 `.mncs/project.json` includes 27 source studies, two native property suites

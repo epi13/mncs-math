@@ -33,8 +33,8 @@ Run them (toolchain binary + three library roots):
 
 ```bash
 export MNCS_LIBRARY_PATH="../mncs-test/native:src:../mncs-stdlib/library"
-../mncs-language/target/release/mncs test tests/native/scalar_properties.mncs --format text
-../mncs-language/target/release/mncs test tests/native/float_properties.mncs --format text
+bin/mncs-math scalar-properties --format text
+bin/mncs-math float-properties --format text
 ```
 
 `--format json` emits the result contract (per-test identity

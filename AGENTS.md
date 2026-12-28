@@ -27,17 +27,7 @@ repro/           minimal language-pressure reproducers, one dir per P-ID
 
 ## Toolchain
 
-The MNCS toolchain lives outside this repo. Point at it explicitly:
-
-```bash
-export MNCS_LANG=/home/epi13/Documents/Projects/mncs-language
-export MNCS_BIN=$MNCS_LANG/target/release/mncs
-export MNCS_LIBRARY_PATH="$PWD/src:../mncs-stdlib/library"
-```
-
-Build once with `cargo build --release -p mncs-cli` inside `mncs-language`
-(read-only use; never commit there). If `mncs` is already on PATH, prefer
-that binary and record its version in any evidence you keep.
+Use an external Gen-10 installation with mncs-gen10 on PATH. Keep the toolchain read-only and record its version in evidence. The native launcher resolves sibling mncs-stdlib and mncs-test checkouts.
 
 ## Module conventions (`src/math/*.mncs`)
 

@@ -12,11 +12,11 @@
   ],
   "dependencies": [],
   "entry": [
-    "env MNCS_LIBRARY_PATH=src:../mncs-stdlib/library ../mncs-language/target/release/mncs experiment run src/math/scalar.mncs --backend mncs-research-bytecode --corpus tests/corpora/scalar-corpus.json --output-dir target/conformance/scalar/mncs-research-bytecode"
+    "bin/mncs-math scalar --backend mncs-research-bytecode --output-dir target/conformance/scalar/mncs-research-bytecode"
   ],
   "purpose": "Machine-native scientific mathematics for MNCS in MNCS Language: exact tiers, concrete-shape linear algebra, tensors, intervals, autodiff, numerical methods, optimization, statistics, reproducible randomness, and binary64 floats -- every expectation oracle-derived and frozen into corpora.",
   "repository": "mncs-math",
   "schema_version": "mncs.project-view/1",
-  "source_identity": "sha256:c3e167146d424200e112e42505531528a0b1385d5ba5f824b6a7d175ecf4e159",
+  "source_identity": "sha256:8a79c022495a26f1414a4a67428349c8cbf7a855d13afec9894603a305305008",
   "structure": {}
 }
