@@ -125,7 +125,7 @@ jobs:
               | {identity,status,unresolved_reasons,cases:[.cases[]|{case_id,status,expectation_met,steps}]}' \
               "$out/result.json" > "target/receipts/$name-$BACKEND.json"
           done < <(jq -r --arg b "$BACKEND" '.contracts.tests[].command.argv | select(.[3]==$b) | @tsv' .mncs/project.json | tr -d '\r')
-          jq -se 'length == 34 and ([.[].cases[]] | length) == 783 and ([.[].cases[]|select(.status=="runtime_failure")]|length)==13' target/receipts/*-"$BACKEND".json
+          jq -se 'length == 34 and ([.[].cases[]] | length) == 789 and ([.[].cases[]|select(.status=="runtime_failure")]|length)==13' target/receipts/*-"$BACKEND".json
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

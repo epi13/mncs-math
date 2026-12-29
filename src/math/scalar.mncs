@@ -396,8 +396,6 @@ fn factorial(n: u64) -> (result: MathResult) {
     return MathResult.Err { reason: reason_overflow() };
 }
 
-record BinomState { result: u64, i: u64, ok: bool }
-
 // C(n,k) by result *= (n-k+i)/i with a gcd reduction before every
 // multiplication, so division is always exact and intermediates minimal.
 // k is reflected to min(k, n-k) and capped at 60 (single-traversal
@@ -411,23 +409,26 @@ fn binom(n: u64, k: u64) -> (result: MathResult) {
         return MathResult.Err { reason: reason_unsupported() };
     }
     let table: [i64; 64] = steps64();
-    iterate i over table carrying st: BinomState = BinomState { result: 1, i: 1, ok: true } {
-        if st.i > kk {
-            if st.ok && st.result <= i64_max() as u64 {
-                return MathResult.Ok { value: st.result as i64 };
-            }
+    iterate i over table carrying acc: u64 = 1 {
+        if i >= kk {
+            return MathResult.Ok { value: acc as i64 };
+        }
+        let step: u64 = i + 1;
+        let numerator: u64 = n - (kk - step);
+        // After cancelling acc against step, the remaining denominator
+        // divides the numerator exactly because each coefficient is integral.
+        let common: u64 = gcd_u64(acc, step);
+        if common == 0 { return MathResult.Err { reason: reason_overflow() }; }
+        let left: u64 = acc / common;
+        let divisor: u64 = step / common;
+        if divisor == 0 { return MathResult.Err { reason: reason_overflow() }; }
+        let right: u64 = numerator / divisor;
+        // Coefficients never decrease on the reflected half of the row.
+        if right == 0 { return MathResult.Err { reason: reason_overflow() }; }
+        if left > 9223372036854775807 / right {
             return MathResult.Err { reason: reason_overflow() };
         }
-        let numerator: u64 = n - kk + st.i;
-        let g1: u64 = gcd_u64(st.result, st.i);
-        let r1: u64 = st.result / g1;
-        let i1: u64 = st.i / g1;
-        let g2: u64 = gcd_u64(numerator, i1);
-        let n1: u64 = numerator / g2;
-        let i2: u64 = i1 / g2;
-        let fits: bool = r1 <= u64_max() / n1;
-        let prod: u64 = r1 *% n1;
-        next st = BinomState { result: select(fits, prod / i2, st.result), i: st.i +% 1, ok: st.ok && fits };
+        next acc = left * right;
     }
     return MathResult.Err { reason: reason_overflow() };
 }
