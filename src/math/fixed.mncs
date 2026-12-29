@@ -173,6 +173,9 @@ fn div_nearest_finish(s: i64, b: i64) -> (result: MathResult) {
     let neg: bool = select(s < 0, select(b < 0, false, true), b < 0);
     let man: u64 = magnitude(s);
     let mad: u64 = magnitude(b);
+    if mad == 0 {
+        return MathResult.Err { reason: reason_div_by_zero() };
+    }
     let q: u64 = man / mad;
     let r: u64 = man % mad;
     let rounded: u64 = q +% select(r *% 2 >= mad, 1, 0);
