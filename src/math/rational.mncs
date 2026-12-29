@@ -44,6 +44,7 @@ fn make(num: i64, den: i64) -> (result: FracOutcome) {
     let man: u64 = magnitude(num);
     let mad: u64 = magnitude(den);
     let g: u64 = gcd_u64(man, mad);
+    if g == 0 { return err_frac(reason_div_by_zero()); }
     let nn: u64 = man / g;
     let dd: u64 = mad / g;
     if dd > i64_max() as u64 {
@@ -88,9 +89,11 @@ fn sign_i64(x: i64) -> (result: i64) {
 // ---- arithmetic (reduce first, guard the rest) ----
 
 fn add(a: Frac, b: Frac) -> (result: FracOutcome) {
-    let g: u64 = gcd_u64(a.den as u64, b.den as u64);
-    let d2r: i64 = b.den / (g as i64);
-    let d1r: i64 = a.den / (g as i64);
+    if a.den == 0 || b.den == 0 { return err_frac(reason_div_by_zero()); }
+    let g: i64 = gcd_u64(a.den as u64, b.den as u64) as i64;
+    if g <= 0 { return err_frac(reason_overflow()); }
+    let d2r: i64 = b.den / g;
+    let d1r: i64 = a.den / g;
     let t1: MathResult = checked_mul(a.num, d2r);
     return match t1 {
         MathResult.Err { reason } => err_frac(reason),
@@ -123,9 +126,11 @@ fn add_den(b: Frac, d1r: i64, num: i64) -> (result: FracOutcome) {
 }
 
 fn sub(a: Frac, b: Frac) -> (result: FracOutcome) {
-    let g: u64 = gcd_u64(a.den as u64, b.den as u64);
-    let d2r: i64 = b.den / (g as i64);
-    let d1r: i64 = a.den / (g as i64);
+    if a.den == 0 || b.den == 0 { return err_frac(reason_div_by_zero()); }
+    let g: i64 = gcd_u64(a.den as u64, b.den as u64) as i64;
+    if g <= 0 { return err_frac(reason_overflow()); }
+    let d2r: i64 = b.den / g;
+    let d1r: i64 = a.den / g;
     let t1: MathResult = checked_mul(a.num, d2r);
     return match t1 {
         MathResult.Err { reason } => err_frac(reason),
@@ -152,12 +157,15 @@ fn sub_finish(b: Frac, d1r: i64, x: i64, y: i64) -> (result: FracOutcome) {
 // Cross-reduced multiplication: g1 removes a.num/b.den overlap, g2 the
 // c.num/a.den overlap, so the formed products are minimal.
 fn mul(a: Frac, b: Frac) -> (result: FracOutcome) {
-    let g1: u64 = gcd_u64(magnitude(a.num), b.den as u64);
-    let g2: u64 = gcd_u64(magnitude(b.num), a.den as u64);
-    let a1: i64 = a.num / (g1 as i64);
-    let b2: i64 = b.den / (g1 as i64);
-    let c1: i64 = b.num / (g2 as i64);
-    let d1: i64 = a.den / (g2 as i64);
+    if a.den == 0 || b.den == 0 { return err_frac(reason_div_by_zero()); }
+    let g1: i64 = gcd_u64(magnitude(a.num), b.den as u64) as i64;
+    if g1 <= 0 { return err_frac(reason_overflow()); }
+    let g2: i64 = gcd_u64(magnitude(b.num), a.den as u64) as i64;
+    if g2 <= 0 { return err_frac(reason_overflow()); }
+    let a1: i64 = a.num / g1;
+    let b2: i64 = b.den / g1;
+    let c1: i64 = b.num / g2;
+    let d1: i64 = a.den / g2;
     let tn: MathResult = checked_mul(a1, c1);
     return match tn {
         MathResult.Err { reason } => err_frac(reason),
@@ -174,7 +182,7 @@ fn mul_den(d1: i64, b2: i64, num: i64) -> (result: FracOutcome) {
 }
 
 fn recip(b: Frac) -> (result: FracOutcome) {
-    if b.num == 0 {
+    if b.num == 0 || b.den == 0 {
         return err_frac(reason_div_by_zero());
     }
     return make(b.den, b.num);
