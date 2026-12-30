@@ -19,6 +19,7 @@ trap-corpus case.
 compiler-owned `mncs test` command. They check the following properties.
 
 - matrix transpose, column reversal and final-column selection for orders 2, 3 and 4,
+- Bareiss division boundaries and invalid pivot coordinates in linear algebra,
 - identity (`x + 0 = x`), commutativity (exact integer/float add/mul),
   inverses (add/sub, mul/div through checked wrappers);
 - boundary reasons (`checked_add(MAX,1)` → `reason_overflow`,
@@ -74,7 +75,7 @@ retained as verification evidence.
 
 `mncs-doctor doctor` reports `[DOC102|error] unknown profile 0.18` on
 `tests/native/*.mncs`. The headers are correct: the current toolchain
-elaborates and runs 0.18 `test` declarations (34/34 PASS here), and
+elaborates and runs 0.18 `test` declarations (37/37 PASS here), and
 `mncs-test`'s own self-suite declares `mncs 0.18`. Doctor's known-profile
 registry has not caught up with the toolchain — a Doctor-side gap, not a
 math defect. Do not "fix" it by lowering the test headers: older profiles

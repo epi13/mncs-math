@@ -148,6 +148,7 @@ fn det3_sum4(r: i64, e: i64, f: i64) -> (result: MathResult) {
 
 // First row at/after k with a nonzero entry in column k; 4 = none.
 fn find_pivot4(m: [i64; 16], k: u64) -> (result: u64) {
+    if k >= 4 { return 4; }
     iterate r up_to 4 carrying found: u64 = 4 {
         next found = select(r >= k && m[r * 4 + k] != 0 && found == 4, r, found);
     }
@@ -164,20 +165,18 @@ fn swap_rows4(m: [i64; 16], r1: u64, r2: u64) -> (result: [i64; 16]) {
 // Pure validity predicate for one Bareiss element update. Nested ifs
 // keep every checked operation behind its guard (strict && would not).
 fn bareiss_elem_ok(a: i64, p: i64, b: i64, c: i64, prev: i64) -> (result: bool) {
+    if prev == 0 { return false; }
     if mul_ok(a, p) {
         if mul_ok(b, c) {
             let t1: i64 = a * p;
             let t2: i64 = b * c;
             if sub_ok(t1, t2) {
                 let num: i64 = t1 - t2;
-                if num % prev == 0 {
-                    if num == i64_min() {
-                        if prev == 0 - 1 {
-                            return false;
-                        }
-                    }
-                    return true;
+                // Guard signed division overflow before remainder as well as division.
+                if num == i64_min() {
+                    if prev == 0 - 1 { return false; }
                 }
+                return num % prev == 0;
             }
         }
     }
@@ -188,6 +187,10 @@ fn bareiss_elem_ok(a: i64, p: i64, b: i64, c: i64, prev: i64) -> (result: bool) 
 // executes only under ok (if/return is lazy); the fallback is discarded
 // residue, never a result.
 fn bareiss_quot(ok: bool, num: i64, prev: i64) -> (result: i64) {
+    if prev == 0 { return 0; }
+    if num == i64_min() {
+        if prev == 0 - 1 { return 0; }
+    }
     if ok {
         return num / prev;
     }
@@ -211,16 +214,23 @@ fn bareiss_next(st: BState4, bs: BStep4, r: u64, c: u64, k: u64, piv: i64) -> (r
 }
 
 fn bareiss_cell(st: BState4, bs: BStep4, r: u64, c: u64, k: u64, piv: i64, update: bool) -> (result: BStep4) {
+    let invalid: BStep4 = BStep4 { out: bs.out, ok: false, q: bs.q };
+    if r >= 4 { return invalid; }
+    if c >= 4 { return invalid; }
+    if k >= 4 { return invalid; }
+    let position: u64 = bs.q;
+    if position >= 16 { return invalid; }
     let a: i64 = st.m[r * 4 + c];
     let b: i64 = st.m[r * 4 + k];
     let cc: i64 = st.m[k * 4 + c];
     let elem_ok: bool = select(update, bareiss_elem_ok(a, piv, b, cc, st.prev), true);
     let num: i64 = a *% piv -% b *% cc;
     let v: i64 = select(update, bareiss_quot(elem_ok, num, st.prev), a);
-    return BStep4 { out: replace(bs.out, r * 4 + c, v), ok: bs.ok && elem_ok, q: bs.q + 1 };
+    return BStep4 { out: replace(bs.out, r * 4 + c, v), ok: bs.ok && elem_ok, q: position + 1 };
 }
 
 fn bareiss_pivot4(st: BState4, k: u64) -> (result: BState4) {
+    if k >= 4 { return BState4 { m: st.m, prev: st.prev, sign: st.sign, ok: false, zero: false }; }
     let r: u64 = find_pivot4(st.m, k);
     if r == 4 {
         return BState4 { m: st.m, prev: st.prev, sign: st.sign, ok: st.ok, zero: true };
@@ -230,6 +240,7 @@ fn bareiss_pivot4(st: BState4, k: u64) -> (result: BState4) {
 }
 
 fn bareiss_step4(st: BState4, k: u64) -> (result: BState4) {
+    if k >= 4 { return BState4 { m: st.m, prev: st.prev, sign: st.sign, ok: false, zero: false }; }
     let p: i64 = st.m[k * 4 + k];
     if p == 0 {
         return bareiss_pivot4(st, k);
@@ -337,12 +348,12 @@ fn solve2_make1(det: i64, n1: i64, x0n: i64, x0d: i64) -> (result: SolveOut2) {
 record ColState9 { out: [i64; 9], q: u64 }
 
 fn replace_col3(m: [i64; 9], b: [i64; 3], j: u64, zero: [i64; 9]) -> (result: [i64; 9]) {
-    iterate i over m carrying cs: ColState9 = ColState9 { out: zero, q: 0 } {
-        let r: u64 = cs.q / 3;
-        let c: u64 = cs.q % 3;
-        next cs = ColState9 { out: replace(cs.out, cs.q, select(c == j, b[r], m[cs.q])), q: cs.q + 1 };
+    iterate i over m carrying out: [i64; 9] = zero {
+        let r: u64 = i / 3;
+        let c: u64 = i % 3;
+        next out = replace(out, i, select(c == j, b[r], m[i]));
     }
-    return cs.out;
+    return out;
 }
 
 fn solve3(m: [i64; 9], b: [i64; 3]) -> (result: SolveOut3) {
@@ -407,12 +418,12 @@ fn solve3_make2(det: i64, n2: i64, x0n: i64, x0d: i64, x1n: i64, x1d: i64) -> (r
 record ColState16 { out: [i64; 16], q: u64 }
 
 fn replace_col4(m: [i64; 16], b: [i64; 4], j: u64, zero: [i64; 16]) -> (result: [i64; 16]) {
-    iterate i over m carrying cs: ColState16 = ColState16 { out: zero, q: 0 } {
-        let r: u64 = cs.q / 4;
-        let c: u64 = cs.q % 4;
-        next cs = ColState16 { out: replace(cs.out, cs.q, select(c == j, b[r], m[cs.q])), q: cs.q + 1 };
+    iterate i over m carrying out: [i64; 16] = zero {
+        let r: u64 = i / 4;
+        let c: u64 = i % 4;
+        next out = replace(out, i, select(c == j, b[r], m[i]));
     }
-    return cs.out;
+    return out;
 }
 
 fn solve4(m: [i64; 16], b: [i64; 4]) -> (result: SolveOut4) {
@@ -528,8 +539,8 @@ fn rank3_rest(m: [i64; 9], det: i64) -> (result: MathResult) {
         return MathResult.Ok { value: 3 };
     }
     iterate i over m carrying rs: RankScan = RankScan { found: false, bad: false, q: 0 } {
-        let bit: u64 = minor_nz3(m, rs.q / 3, rs.q % 3);
-        next rs = RankScan { found: rs.found || bit == 1, bad: rs.bad || bit == 2, q: rs.q + 1 };
+        let bit: u64 = minor_nz3(m, i / 3, i % 3);
+        next rs = RankScan { found: rs.found || bit == 1, bad: rs.bad || bit == 2, q: i + 1 };
     }
     return rank3_finish(m, rs.found, rs.bad);
 }
@@ -792,7 +803,7 @@ fn norm_abs_pos(v: i64) -> (result: i64) {
 
 fn norm1_9(m: [i64; 9]) -> (result: MathResult) {
     iterate i over m carrying ns: NAcc9 = NAcc9 { s0: 0, s1: 0, s2: 0, bad: false, q: 0 } {
-        next ns = norm1_col(m[ns.q], ns, ns.q % 3);
+        next ns = norm1_col(m[i], ns, i % 3);
     }
     return norm1_max9(ns);
 }
@@ -816,7 +827,7 @@ fn norm1_max9(ns: NAcc9) -> (result: MathResult) {
 
 fn norm_inf_9(m: [i64; 9]) -> (result: MathResult) {
     iterate i over m carrying ns: NAcc9 = NAcc9 { s0: 0, s1: 0, s2: 0, bad: false, q: 0 } {
-        next ns = norm1_col(m[ns.q], ns, ns.q / 3);
+        next ns = norm1_col(m[i], ns, i / 3);
     }
     return norm1_max9(ns);
 }
@@ -860,7 +871,7 @@ fn frob2_add(s: i64, v: i64) -> (result: MathResult) {
 
 fn norm1_16(m: [i64; 16]) -> (result: MathResult) {
     iterate i over m carrying ns: NAcc16 = NAcc16 { s0: 0, s1: 0, s2: 0, s3: 0, bad: false, q: 0 } {
-        next ns = norm1_col16(m[ns.q], ns, ns.q % 4);
+        next ns = norm1_col16(m[i], ns, i % 4);
     }
     return norm1_max16(ns);
 }
@@ -886,7 +897,7 @@ fn norm1_max16(ns: NAcc16) -> (result: MathResult) {
 
 fn norm_inf_16(m: [i64; 16]) -> (result: MathResult) {
     iterate i over m carrying ns: NAcc16 = NAcc16 { s0: 0, s1: 0, s2: 0, s3: 0, bad: false, q: 0 } {
-        next ns = norm1_col16(m[ns.q], ns, ns.q / 4);
+        next ns = norm1_col16(m[i], ns, i / 4);
     }
     return norm1_max16(ns);
 }
@@ -921,7 +932,7 @@ fn rank_pivot_next(v: i64, pp: PivScan, r: u64, c: u64, k: u64) -> (result: PivS
 
 fn rank_pivot(m: [i64; 16], k: u64) -> (result: PivPos) {
     iterate i over m carrying pp: PivScan = PivScan { r: 0, c: 0, found: false, q: 0 } {
-        next pp = rank_pivot_next(m[pp.q], pp, pp.q / 4, pp.q % 4, k);
+        next pp = rank_pivot_next(m[i], pp, i / 4, i % 4, k);
     }
     return PivPos { r: pp.r, c: pp.c, found: pp.found };
 }
@@ -948,6 +959,9 @@ fn rank_step(st: R4, k: u64) -> (result: R4) {
 }
 
 fn rank_elim(st: R4, k: u64, pp: PivPos) -> (result: R4) {
+    let invalid: R4 = R4 { m: st.m, prev: st.prev, piv: st.piv, ok: false, done: true };
+    if k >= 4 { return invalid; }
+    if pp.r >= 4 || pp.c >= 4 || st.piv >= 4 { return invalid; }
     let mc: [i64; 16] = swap_cols4(st.m, k, pp.c);
     let m1: [i64; 16] = swap_rows4(mc, k, pp.r);
     let piv: i64 = m1[k * 4 + k];
@@ -994,6 +1008,7 @@ fn lu_err(s: LUS, code: i64) -> (result: LUS) {
 }
 
 fn lu_pivot(un: [i64; 9], k: u64) -> (result: u64) {
+    if k >= 3 { return 3; }
     iterate r up_to 3 carrying found: u64 = 3 {
         next found = select(r >= k && un[r * 3 + k] != 0 && found == 3, r, found);
     }
@@ -1050,6 +1065,11 @@ fn lu_combine(e: i64, tc: i64, nc: i64) -> (result: i64) {
 }
 
 fn lu_cell(u: LURow, s: LUS, i: u64, j: u64, k: u64, mn: i64, md: i64) -> (result: LURow) {
+    // Only row and column coordinates in [0,3) may form a flat offset.
+    let invalid: LURow = LURow { un: u.un, ud: u.ud, err: lu_combine(u.err, reason_index_out_of_bounds(), 0) };
+    if i >= 3 { return invalid; }
+    if j >= 3 { return invalid; }
+    if k >= 3 { return invalid; }
     let act: bool = j >= k;
     let t: FracOutcome = mul(Frac { num: mn, den: md }, Frac { num: s.un[k * 3 + j], den: s.ud[k * 3 + j] });
     let tn: i64 = frac_num(t);
@@ -1074,6 +1094,8 @@ fn lu_row(s: LUS, i: u64, k: u64) -> (result: LUS) {
     if s.err != 0 {
         return s;
     }
+    if i >= 3 { return lu_err(s, reason_index_out_of_bounds()); }
+    if k >= 3 { return lu_err(s, reason_index_out_of_bounds()); }
     if i <= k {
         return s;
     }

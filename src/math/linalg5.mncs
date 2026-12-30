@@ -30,6 +30,7 @@ record BState5 { m: [i64; 25], prev: i64, sign: i64, ok: bool, zero: bool }
 record BStep5 { out: [i64; 25], ok: bool, q: u64 }
 
 fn find_pivot5(m: [i64; 25], k: u64) -> (result: u64) {
+    if k >= 5 { return 5; }
     iterate r up_to 5 carrying found: u64 = 5 {
         next found = select(r >= k && m[r * 5 + k] != 0 && found == 5, r, found);
     }
@@ -58,16 +59,23 @@ fn bareiss_next5(st: BState5, bs: BStep5, r: u64, c: u64, k: u64, piv: i64) -> (
 }
 
 fn bareiss_cell5(st: BState5, bs: BStep5, r: u64, c: u64, k: u64, piv: i64, update: bool) -> (result: BStep5) {
+    let invalid: BStep5 = BStep5 { out: bs.out, ok: false, q: bs.q };
+    if r >= 5 { return invalid; }
+    if c >= 5 { return invalid; }
+    if k >= 5 { return invalid; }
+    let position: u64 = bs.q;
+    if position >= 25 { return invalid; }
     let a: i64 = st.m[r * 5 + c];
     let b: i64 = st.m[r * 5 + k];
     let cc: i64 = st.m[k * 5 + c];
     let elem_ok: bool = select(update, bareiss_elem_ok(a, piv, b, cc, st.prev), true);
     let num: i64 = a *% piv -% b *% cc;
     let v: i64 = select(update, bareiss_quot(elem_ok, num, st.prev), a);
-    return BStep5 { out: replace(bs.out, r * 5 + c, v), ok: bs.ok && elem_ok, q: bs.q + 1 };
+    return BStep5 { out: replace(bs.out, r * 5 + c, v), ok: bs.ok && elem_ok, q: position + 1 };
 }
 
 fn bareiss_pivot5(st: BState5, k: u64) -> (result: BState5) {
+    if k >= 5 { return BState5 { m: st.m, prev: st.prev, sign: st.sign, ok: false, zero: false }; }
     let r: u64 = find_pivot5(st.m, k);
     if r == 5 {
         return BState5 { m: st.m, prev: st.prev, sign: st.sign, ok: st.ok, zero: true };
@@ -77,6 +85,7 @@ fn bareiss_pivot5(st: BState5, k: u64) -> (result: BState5) {
 }
 
 fn bareiss_step5(st: BState5, k: u64) -> (result: BState5) {
+    if k >= 5 { return BState5 { m: st.m, prev: st.prev, sign: st.sign, ok: false, zero: false }; }
     let p: i64 = st.m[k * 5 + k];
     if p == 0 {
         return bareiss_pivot5(st, k);
@@ -156,7 +165,7 @@ fn rank5_pivot_next(v: i64, pp: PivScan5, r: u64, c: u64, k: u64) -> (result: Pi
 
 fn rank5_pivot(m: [i64; 25], k: u64) -> (result: PivPos5) {
     iterate i over m carrying pp: PivScan5 = PivScan5 { r: 0, c: 0, found: false, q: 0 } {
-        next pp = rank5_pivot_next(m[pp.q], pp, pp.q / 5, pp.q % 5, k);
+        next pp = rank5_pivot_next(m[i], pp, i / 5, i % 5, k);
     }
     return PivPos5 { r: pp.r, c: pp.c, found: pp.found };
 }
@@ -183,6 +192,9 @@ fn rank5_step(st: R5, k: u64) -> (result: R5) {
 }
 
 fn rank5_elim(st: R5, k: u64, pp: PivPos5) -> (result: R5) {
+    let invalid: R5 = R5 { m: st.m, prev: st.prev, piv: st.piv, ok: false, done: true };
+    if k >= 5 { return invalid; }
+    if pp.r >= 5 || pp.c >= 5 || st.piv >= 5 { return invalid; }
     let mc: [i64; 25] = swap_cols5(st.m, k, pp.c);
     let m1: [i64; 25] = swap_rows5(mc, k, pp.r);
     let piv: i64 = m1[k * 5 + k];
@@ -227,7 +239,7 @@ record ColState25 { out: [i64; 25], q: u64 }
 
 fn replace_col5(m: [i64; 25], b: [i64; 5], j: u64, zero: [i64; 25]) -> (result: [i64; 25]) {
     iterate i over m carrying cs: ColState25 = ColState25 { out: zero, q: 0 } {
-        next cs = replace_col5_next(cs, m, b, j, cs.q);
+        next cs = replace_col5_next(cs, m, b, j, i);
     }
     return cs.out;
 }
@@ -365,6 +377,7 @@ record BState6 { m: [i64; 36], prev: i64, sign: i64, ok: bool, zero: bool }
 record BStep6 { out: [i64; 36], ok: bool, q: u64 }
 
 fn find_pivot6(m: [i64; 36], k: u64) -> (result: u64) {
+    if k >= 6 { return 6; }
     iterate r up_to 6 carrying found: u64 = 6 {
         next found = select(r >= k && m[r * 6 + k] != 0 && found == 6, r, found);
     }
@@ -393,16 +406,23 @@ fn bareiss_next6(st: BState6, bs: BStep6, r: u64, c: u64, k: u64, piv: i64) -> (
 }
 
 fn bareiss_cell6(st: BState6, bs: BStep6, r: u64, c: u64, k: u64, piv: i64, update: bool) -> (result: BStep6) {
+    let invalid: BStep6 = BStep6 { out: bs.out, ok: false, q: bs.q };
+    if r >= 6 { return invalid; }
+    if c >= 6 { return invalid; }
+    if k >= 6 { return invalid; }
+    let position: u64 = bs.q;
+    if position >= 36 { return invalid; }
     let a: i64 = st.m[r * 6 + c];
     let b: i64 = st.m[r * 6 + k];
     let cc: i64 = st.m[k * 6 + c];
     let elem_ok: bool = select(update, bareiss_elem_ok(a, piv, b, cc, st.prev), true);
     let num: i64 = a *% piv -% b *% cc;
     let v: i64 = select(update, bareiss_quot(elem_ok, num, st.prev), a);
-    return BStep6 { out: replace(bs.out, r * 6 + c, v), ok: bs.ok && elem_ok, q: bs.q + 1 };
+    return BStep6 { out: replace(bs.out, r * 6 + c, v), ok: bs.ok && elem_ok, q: position + 1 };
 }
 
 fn bareiss_pivot6(st: BState6, k: u64) -> (result: BState6) {
+    if k >= 6 { return BState6 { m: st.m, prev: st.prev, sign: st.sign, ok: false, zero: false }; }
     let r: u64 = find_pivot6(st.m, k);
     if r == 6 {
         return BState6 { m: st.m, prev: st.prev, sign: st.sign, ok: st.ok, zero: true };
@@ -412,6 +432,7 @@ fn bareiss_pivot6(st: BState6, k: u64) -> (result: BState6) {
 }
 
 fn bareiss_step6(st: BState6, k: u64) -> (result: BState6) {
+    if k >= 6 { return BState6 { m: st.m, prev: st.prev, sign: st.sign, ok: false, zero: false }; }
     let p: i64 = st.m[k * 6 + k];
     if p == 0 {
         return bareiss_pivot6(st, k);
@@ -507,7 +528,7 @@ fn rank6_pivot_next(v: i64, pp: PivScan6, r: u64, c: u64, k: u64) -> (result: Pi
 
 fn rank6_pivot(m: [i64; 36], k: u64) -> (result: PivPos6) {
     iterate i over m carrying pp: PivScan6 = PivScan6 { r: 0, c: 0, found: false, q: 0 } {
-        next pp = rank6_pivot_next(m[pp.q], pp, pp.q / 6, pp.q % 6, k);
+        next pp = rank6_pivot_next(m[i], pp, i / 6, i % 6, k);
     }
     return PivPos6 { r: pp.r, c: pp.c, found: pp.found };
 }
@@ -534,6 +555,9 @@ fn rank6_step(st: R6, k: u64) -> (result: R6) {
 }
 
 fn rank6_elim(st: R6, k: u64, pp: PivPos6) -> (result: R6) {
+    let invalid: R6 = R6 { m: st.m, prev: st.prev, piv: st.piv, ok: false, done: true };
+    if k >= 6 { return invalid; }
+    if pp.r >= 6 || pp.c >= 6 || st.piv >= 6 { return invalid; }
     let mc: [i64; 36] = swap_cols6(st.m, k, pp.c);
     let m1: [i64; 36] = swap_rows6(mc, k, pp.r);
     let piv: i64 = m1[k * 6 + k];

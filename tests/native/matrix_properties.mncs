@@ -3,6 +3,10 @@ module tests.matrix_properties;
 use mncs.test.assertions;
 use mncs.test.suite;
 use mncs.math.matrix.v1 as m;
+use mncs.math.linalg.v1 as la;
+use mncs.math.linalg5.v1 as wide;
+use mncs.math.scalar.v1 as scalar;
+use mncs.math.error.v1 as err;
 fn equal<N: Nat>(a: [i64; N], b: [i64; N]) -> (result: bool) {
     iterate i over a carrying ok: bool = true {
         next ok = ok && a[i] == b[i];
@@ -35,4 +39,40 @@ test square_four() -> (result: TestResult) {
     return from_assertion(equals_bool(true, equal<16>(t,[1,5,9,13,2,6,10,14,3,7,11,15,4,8,12,16])
         && equal<16>(m.transpose16(t),a) && equal<16>(m.matmul16(a,p),[4,3,2,1,8,7,6,5,12,11,10,9,16,15,14,13])
         && equal<4>(m.matvec16(a,[0,0,0,1]),[4,8,12,16]), 6103));
+}
+
+// Bareiss computes (a*p - b*c) / prev. Check exactness before either
+// signed remainder or division can encounter an invalid divisor.
+test exact_division_boundaries() -> (result: TestResult) {
+    let low: i64 = scalar.i64_min();
+    let minus_one: i64 = 0 - 1;
+    let ok: bool = la.bareiss_elem_ok(5, 4, 2, 1, 3)
+        && la.bareiss_quot(true, 18, 3) == 6
+        && !la.bareiss_elem_ok(5, 4, 2, 1, 4)
+        && !la.bareiss_elem_ok(1, 1, 0, 0, 0)
+        && !la.bareiss_elem_ok(low, 1, 0, 0, minus_one)
+        && la.bareiss_elem_ok(low, 1, 0, 0, 1)
+        && la.bareiss_quot(true, low, 1) == low;
+    return from_assertion(equals_bool(true, ok, 6110));
+}
+
+test lu_indices_keep_first_failure() -> (result: TestResult) {
+    let s: la.LUS = la.lu_init(m.identity9());
+    let row: la.LURow = la.LURow { un: s.un, ud: s.ud, err: 0 };
+    let bad: la.LURow = la.lu_cell(row,s,2,3,0,1,1);
+    let previous: la.LURow = la.LURow { un: s.un, ud: s.ud, err: err.reason_overflow() };
+    let kept: la.LURow = la.lu_cell(previous,s,3,0,0,1,1);
+    let outside: la.LUS = la.lu_row(s,18446744073709551615,0);
+    return from_assertion(equals_bool(true, bad.err == err.reason_index_out_of_bounds()
+        && equal<9>(bad.un,s.un) && equal<9>(bad.ud,s.ud) && kept.err == err.reason_overflow()
+        && outside.err == err.reason_index_out_of_bounds() && la.lu_pivot(s.un,3) == 3, 6111));
+}
+
+test pivot_limits_and_final_column() -> (result: TestResult) {
+    let zero: [i64; 25] = [0; 25];
+    let col: [i64; 25] = wide.replace_col5(zero,[1,2,3,4,5],4,zero);
+    let ok: bool = la.find_pivot4(m.identity16(),4) == 4
+        && wide.find_pivot5(zero,5) == 5 && wide.find_pivot6([0; 36],6) == 6
+        && equal<25>(col,[0,0,0,0,1,0,0,0,0,2,0,0,0,0,3,0,0,0,0,4,0,0,0,0,5]);
+    return from_assertion(equals_bool(true, ok, 6112));
 }
