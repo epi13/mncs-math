@@ -13,11 +13,12 @@ executable backends, and trap corpora pin deterministic
 "Known test-system gap" below), so every trapping behavior must keep a
 trap-corpus case.
 
-## Layer 2 — native `mncs-test` suites (scalar, float)
+## Layer 2 — native `mncs-test` suites (scalar, float, matrix)
 
 `tests/native/*.mncs` (profile 0.18) hold `test` declarations run by the
-compiler-owned `mncs test` command. They pin LAWS, not values:
+compiler-owned `mncs test` command. They check the following properties.
 
+- matrix transpose, column reversal and final-column selection for orders 2, 3 and 4,
 - identity (`x + 0 = x`), commutativity (exact integer/float add/mul),
   inverses (add/sub, mul/div through checked wrappers);
 - boundary reasons (`checked_add(MAX,1)` → `reason_overflow`,
@@ -35,6 +36,7 @@ Run them (toolchain binary + three library roots):
 export MNCS_LIBRARY_PATH="../mncs-test/native:src:../mncs-stdlib/library"
 bin/mncs-math scalar-properties --format text
 bin/mncs-math float-properties --format text
+bin/mncs-math matrix-properties --format text
 ```
 
 `--format json` emits the result contract (per-test identity
@@ -72,7 +74,7 @@ retained as verification evidence.
 
 `mncs-doctor doctor` reports `[DOC102|error] unknown profile 0.18` on
 `tests/native/*.mncs`. The headers are correct: the current toolchain
-elaborates and runs 0.18 `test` declarations (31/31 PASS here), and
+elaborates and runs 0.18 `test` declarations (34/34 PASS here), and
 `mncs-test`'s own self-suite declares `mncs 0.18`. Doctor's known-profile
 registry has not caught up with the toolchain — a Doctor-side gap, not a
 math defect. Do not "fix" it by lowering the test headers: older profiles

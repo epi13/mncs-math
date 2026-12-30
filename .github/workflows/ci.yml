@@ -103,10 +103,10 @@ jobs:
           tail -n +2 bin/mncs-math > target/routes.json
           if "${runner[@]}" bin/mncs-math unknown; then exit 1; fi
           if [[ "$BACKEND" == mncs-portable-wasm-mvp ]]; then
-            for suite in scalar float; do
+            for suite in scalar float matrix; do
               "${runner[@]}" bin/mncs-math "$suite-properties" --format json > "target/receipts/$suite-properties.json"
             done
-            jq -se '([.[].summary.passed]|add)==31 and all(.[]; .verdict=="PASS" and .execution.fallback==false and .execution.host_subprocesses==0 and .summary.passed==.selection.available_test_count)' target/receipts/*-properties.json
+            jq -se '([.[].summary.passed]|add)==34 and all(.[]; .verdict=="PASS" and .execution.fallback==false and .execution.host_subprocesses==0 and .summary.passed==.selection.available_test_count)' target/receipts/*-properties.json
             while read -r cmd name flag id; do
               "${runner[@]}" "$cmd" "$name" "$flag" "$id" </dev/null | jq -e 'select(.compilation_status=="completed" or .compilation_status=="completed_with_unresolved_obligations")|{identity,compilation_status}' > "target/receipts/$name.json"
             done < <(jq -r '.contracts.tests[].command.argv|select(.[2]=="--node-id")|@tsv' .mncs/project.json | tr -d '\r')

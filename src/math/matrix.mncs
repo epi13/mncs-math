@@ -178,32 +178,34 @@ record TState16 { out: [i64; 16], q: u64 }
 record MatVec2 { out: [i64; 2], q: u64 }
 record MatVec3 { out: [i64; 3], q: u64 }
 record MatVec4 { out: [i64; 4], q: u64 }
+// The traversal index is the flat source or destination position. At each
+// step only the output changes. No second counter can drift out of range.
 
 fn transpose4(m: [i64; 4]) -> (result: [i64; 4]) {
-    iterate i over m carrying st: TState4 = TState4 { out: zeros4(), q: 0 } {
-        let r: u64 = st.q / 2;
-        let c: u64 = st.q % 2;
-        next st = TState4 { out: replace(st.out, c * 2 + r, m[st.q]), q: st.q + 1 };
+    iterate i over m carrying out: [i64; 4] = zeros4() {
+        let r: u64 = i / 2;
+        let c: u64 = i % 2;
+        next out = replace(out, c * 2 + r, m[i]);
     }
-    return st.out;
+    return out;
 }
 
 fn transpose9(m: [i64; 9]) -> (result: [i64; 9]) {
-    iterate i over m carrying st: TState9 = TState9 { out: zeros9(), q: 0 } {
-        let r: u64 = st.q / 3;
-        let c: u64 = st.q % 3;
-        next st = TState9 { out: replace(st.out, c * 3 + r, m[st.q]), q: st.q + 1 };
+    iterate i over m carrying out: [i64; 9] = zeros9() {
+        let r: u64 = i / 3;
+        let c: u64 = i % 3;
+        next out = replace(out, c * 3 + r, m[i]);
     }
-    return st.out;
+    return out;
 }
 
 fn transpose16(m: [i64; 16]) -> (result: [i64; 16]) {
-    iterate i over m carrying st: TState16 = TState16 { out: zeros16(), q: 0 } {
-        let r: u64 = st.q / 4;
-        let c: u64 = st.q % 4;
-        next st = TState16 { out: replace(st.out, c * 4 + r, m[st.q]), q: st.q + 1 };
+    iterate i over m carrying out: [i64; 16] = zeros16() {
+        let r: u64 = i / 4;
+        let c: u64 = i % 4;
+        next out = replace(out, c * 4 + r, m[i]);
     }
-    return st.out;
+    return out;
 }
 
 // ---- row/column dots (counted inner loops) ----
@@ -232,30 +234,30 @@ fn row_dot16(a: [i64; 16], b: [i64; 16], i: u64, j: u64) -> (result: i64) {
 // ---- matmul (wrapping; checked twins live in linalg) ----
 
 fn matmul4(a: [i64; 4], b: [i64; 4]) -> (result: [i64; 4]) {
-    iterate i over a carrying st: TState4 = TState4 { out: zeros4(), q: 0 } {
-        let r: u64 = st.q / 2;
-        let c: u64 = st.q % 2;
-        next st = TState4 { out: replace(st.out, st.q, row_dot4(a, b, r, c)), q: st.q + 1 };
+    iterate i over a carrying out: [i64; 4] = zeros4() {
+        let r: u64 = i / 2;
+        let c: u64 = i % 2;
+        next out = replace(out, i, row_dot4(a, b, r, c));
     }
-    return st.out;
+    return out;
 }
 
 fn matmul9(a: [i64; 9], b: [i64; 9]) -> (result: [i64; 9]) {
-    iterate i over a carrying st: TState9 = TState9 { out: zeros9(), q: 0 } {
-        let r: u64 = st.q / 3;
-        let c: u64 = st.q % 3;
-        next st = TState9 { out: replace(st.out, st.q, row_dot9(a, b, r, c)), q: st.q + 1 };
+    iterate i over a carrying out: [i64; 9] = zeros9() {
+        let r: u64 = i / 3;
+        let c: u64 = i % 3;
+        next out = replace(out, i, row_dot9(a, b, r, c));
     }
-    return st.out;
+    return out;
 }
 
 fn matmul16(a: [i64; 16], b: [i64; 16]) -> (result: [i64; 16]) {
-    iterate i over a carrying st: TState16 = TState16 { out: zeros16(), q: 0 } {
-        let r: u64 = st.q / 4;
-        let c: u64 = st.q % 4;
-        next st = TState16 { out: replace(st.out, st.q, row_dot16(a, b, r, c)), q: st.q + 1 };
+    iterate i over a carrying out: [i64; 16] = zeros16() {
+        let r: u64 = i / 4;
+        let c: u64 = i % 4;
+        next out = replace(out, i, row_dot16(a, b, r, c));
     }
-    return st.out;
+    return out;
 }
 
 // ---- matvec ----
@@ -282,24 +284,24 @@ fn matvec_dot16(a: [i64; 16], x: [i64; 4], i: u64) -> (result: i64) {
 }
 
 fn matvec4(a: [i64; 4], x: [i64; 2]) -> (result: [i64; 2]) {
-    iterate i over x carrying st: MatVec2 = MatVec2 { out: x, q: 0 } {
-        next st = MatVec2 { out: replace(st.out, st.q, matvec_dot4(a, x, st.q)), q: st.q + 1 };
+    iterate i over x carrying out: [i64; 2] = x {
+        next out = replace(out, i, matvec_dot4(a, x, i));
     }
-    return st.out;
+    return out;
 }
 
 fn matvec9(a: [i64; 9], x: [i64; 3]) -> (result: [i64; 3]) {
-    iterate i over x carrying st: MatVec3 = MatVec3 { out: x, q: 0 } {
-        next st = MatVec3 { out: replace(st.out, st.q, matvec_dot9(a, x, st.q)), q: st.q + 1 };
+    iterate i over x carrying out: [i64; 3] = x {
+        next out = replace(out, i, matvec_dot9(a, x, i));
     }
-    return st.out;
+    return out;
 }
 
 fn matvec16(a: [i64; 16], x: [i64; 4]) -> (result: [i64; 4]) {
-    iterate i over x carrying st: MatVec4 = MatVec4 { out: x, q: 0 } {
-        next st = MatVec4 { out: replace(st.out, st.q, matvec_dot16(a, x, st.q)), q: st.q + 1 };
+    iterate i over x carrying out: [i64; 4] = x {
+        next out = replace(out, i, matvec_dot16(a, x, i));
     }
-    return st.out;
+    return out;
 }
 
 // ---- trace ----
